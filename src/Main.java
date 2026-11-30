@@ -60,28 +60,37 @@ public class Main {
     // ------------------------------------------------------------- OPCIONES
 
     private static void cargarPlanEjemplo() {
-        int plan = leerEntero("Plan 1 (Fundamentos de programación) o 2 (Proyecto Integrador I): ", 1, 2);
+        int plan = leerEntero(
+                "Plan 1 (Fundamentos de programación) o 2 (Proyecto Integrador I): ", 1, 2);
+        final ArbolSeriacion.Lado izq = ArbolSeriacion.Lado.IZQUIERDO;
+        final ArbolSeriacion.Lado der = ArbolSeriacion.Lado.DERECHO;
         arbol.vaciar();
         if (plan == 1) {
             arbol.insertarRaiz(new Materia("FPR", "Fundamentos de Programación", 1));
-            arbol.insertar("FPR", new Materia("PES", "Programación Estructurada", 2), ArbolSeriacion.Lado.IZQUIERDO);
-            arbol.insertar("FPR", new Materia("PYE", "Probabilidad y Estadística", 2), ArbolSeriacion.Lado.DERECHO);
-            arbol.insertar("PES", new Materia("POO", "Programación Orientada a Objetos", 3), ArbolSeriacion.Lado.IZQUIERDO);
-            arbol.insertar("PES", new Materia("PIN1", "Proyecto Integrador I", 3), ArbolSeriacion.Lado.DERECHO);
+            hija("FPR", "PES", "Programación Estructurada", 2, izq);
+            hija("FPR", "PYE", "Probabilidad y Estadística", 2, der);
+            hija("PES", "POO", "Programación Orientada a Objetos", 3, izq);
+            hija("PES", "PIN1", "Proyecto Integrador I", 3, der);
         } else {
             arbol.insertarRaiz(new Materia("PIN1", "Proyecto Integrador I", 3));
-            arbol.insertar("PIN1", new Materia("POO", "Programación Orientada a Objetos", 3), ArbolSeriacion.Lado.IZQUIERDO);
-            arbol.insertar("PIN1", new Materia("PIN2", "Proyecto Integrador II", 5), ArbolSeriacion.Lado.DERECHO);
-            arbol.insertar("POO", new Materia("BDD", "Base de Datos", 3), ArbolSeriacion.Lado.IZQUIERDO);
-            arbol.insertar("POO", new Materia("TCS", "Tópicos de Calidad para el Diseño de Software", 3), ArbolSeriacion.Lado.DERECHO);
-            arbol.insertar("PIN2", new Materia("DAM", "Desarrollo de Aplicaciones Móviles", 4), ArbolSeriacion.Lado.IZQUIERDO);
-            arbol.insertar("PIN2", new Materia("AWS", "Aplicaciones Web Orientadas a Servicios", 5), ArbolSeriacion.Lado.DERECHO);
-            arbol.insertar("DAM", new Materia("AWB", "Aplicaciones Web", 4), ArbolSeriacion.Lado.IZQUIERDO);
-            arbol.insertar("DAM", new Materia("ADS", "Análisis y Diseño de Software", 4), ArbolSeriacion.Lado.DERECHO);
-            arbol.insertar("AWS", new Materia("BDA", "Bases de Datos Avanzadas", 5), ArbolSeriacion.Lado.IZQUIERDO);
-            arbol.insertar("AWS", new Materia("EMS", "Estándares y Métricas para el Desarrollo de Software", 5), ArbolSeriacion.Lado.DERECHO);
+            hija("PIN1", "POO", "Programación Orientada a Objetos", 3, izq);
+            hija("PIN1", "PIN2", "Proyecto Integrador II", 5, der);
+            hija("POO", "BDD", "Base de Datos", 3, izq);
+            hija("POO", "TCS", "Tópicos de Calidad para el Diseño de Software", 3, der);
+            hija("PIN2", "DAM", "Desarrollo de Aplicaciones Móviles", 4, izq);
+            hija("PIN2", "AWS", "Aplicaciones Web Orientadas a Servicios", 5, der);
+            hija("DAM", "AWB", "Aplicaciones Web", 4, izq);
+            hija("DAM", "ADS", "Análisis y Diseño de Software", 4, der);
+            hija("AWS", "BDA", "Bases de Datos Avanzadas", 5, izq);
+            hija("AWS", "EMS", "Estándares y Métricas para el Desarrollo de Software", 5, der);
         }
         System.out.println("Plan " + plan + " cargado: " + arbol.contarNodos() + " materias.");
+    }
+
+    /** Inserta una materia como hija de su prerrequisito (usado al cargar el plan de ejemplo). */
+    private static void hija(String prerrequisito, String clave, String nombre, int cuatrimestre,
+                             ArbolSeriacion.Lado lado) {
+        arbol.insertar(prerrequisito, new Materia(clave, nombre, cuatrimestre), lado);
     }
 
     private static void registrarRaiz() {

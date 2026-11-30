@@ -77,3 +77,8 @@ java -Deco=true -cp out Main < pruebas/fallo.txt
 - Posición (izquierda/derecha) ya ocupada.
 - Buscar, consultar ruta o eliminar una clave inexistente.
 - Analizar avance o mostrar recorridos con el árbol vacío.
+
+## Diagramas
+
+- `docs/diagrama_casos_uso.png`
+- `docs/diagrama_clases.png`
