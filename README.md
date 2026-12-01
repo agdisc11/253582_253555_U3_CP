@@ -1,7 +1,8 @@
 # Seriación de materias con Árbol Binario (U3 – Caso práctico #1)
 
 **Asignatura:** Estructuras de Datos · **Unidad:** Estructuras de datos avanzadas
-**Alumno:** Agdiel Saldaña Capetillo · **Matrícula:** 253582
+**Alumnos:** Agdiel Saldaña Capetillo (253582) · Brandon Ryan Damas López (253555)
+**Repositorio:** https://github.com/agdisc11/253582_253555_U3_CP
 
 ## Problema
 
